@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude 桌面版風控掃描白話指南 · Non-Technical Visual Guide</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8f8f7;
+      --surface: #ffffff;
+      --surface-dim: #f1f0ee;
+      --text: #141414;
+      --text-muted: #5a5a5a;
+      --border: #e4e3e0;
+      --primary: #2563eb;
+      --primary-soft: #e8f0fe;
+      --warn-bg: #fff4e5;
+      --warn-border: #f59e0b;
+      --danger-bg: #fdecec;
+      --danger-border: #dc2626;
+      --ok-bg: #e7f7ee;
+      --ok-border: #15803d;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f0f10;
+      --surface: #18181b;
+      --surface-dim: #222226;
+      --text: #ececec;
+      --text-muted: #a1a1aa;
+      --border: #2e2e34;
+      --primary: #93c5fd;
+      --primary-soft: #172554;
+      --warn-bg: #2e2009;
+      --warn-border: #d97706;
+      --danger-bg: #351114;
+      --danger-border: #f87171;
+      --ok-bg: #0a291b;
+      --ok-border: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-dim);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+    }
+
+    .seg button, .btn-pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .seg button.is-active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .btn-pill {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-pill:hover {
+      background: var(--surface-dim);
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    :root[data-theme="dark"] .btn-primary {
+      color: #0b1633;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--primary);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: -10px;
+      padding: 0 4px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .section-head span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .embed-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .embed-frame {
+      width: 100%;
+      min-height: 760px;
+      height: 820px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: transparent;
+      display: block;
+    }
+
+    .embed-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .embed-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .embed-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .dim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dim-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dim-card h3 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.35;
+    }
+
+    .dim-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .dim-analogy {
+      background: var(--surface-dim);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      border-left: 4px solid var(--ok-border);
+      background: var(--ok-bg);
+      font-size: 14.5px;
+    }
+
+    .callout.is-warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    [data-lang-block] {
+      display: none;
+    }
+
+    [data-lang-block].is-visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span class="badge" id="ui-badge">白話互動指南 · 非技術讀者適用</span>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Language switch">
+          <button type="button" id="lang-zh" class="is-active" aria-pressed="true">繁體中文</button>
+          <button type="button" id="lang-en" aria-pressed="false">English</button>
+        </div>
+        <button type="button" class="btn-pill" id="theme-toggle">深色模式</button>
+      </div>
+    </div>
+
+    <!-- Traditional Chinese Hero -->
+    <section class="hero" data-lang-block="zh">
+      <h1>Claude 桌面版喺背景檢查你部電腦啲咩？</h1>
+      <p>
+        開源社群報告 <a href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.md" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">LiteLoaderCC / claude-risk-control-report</a> 揭露，Windows 版 Claude Desktop 內置一個加密風控模組（<code>umber-finch</code>）。登入後一旦收到伺服器金鑰，佢就會掃描你部電腦嘅網絡、憑證、記憶體模組同埋硬件指紋。唔識寫程式？下面個互動圖解用 3 分鐘幫你睇明。
+      </p>
+      <div class="hero-links">
+        <a class="btn-pill btn-primary" href="interactive_visual_im.zh-Hant.html">全螢幕打開中文互動圖解 ↗</a>
+        <a class="btn-pill" href="interactive_visual_im.html">Open English Interactive Visual ↗</a>
+        <a class="btn-pill" href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.md" target="_blank" rel="noopener noreferrer">閱讀原始技術報告 ↗</a>
+      </div>
+    </section>
+
+    <!-- English Hero -->
+    <section class="hero" data-lang-block="en">
+      <h1>What Does Claude Desktop Scan on Your Computer?</h1>
+      <p>
+        The community analysis <a href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.md" target="_blank" rel="noopener noreferrer" style="color:var(--primary)">LiteLoaderCC / claude-risk-control-report</a> documents an encrypted anti-abuse module (<code>umber-finch</code>) inside Windows builds of Claude Desktop. Once unlocked by a server key after login, it inspects local ports, TLS root certificates, loaded DLLs, hardware keys, and user context. No technical background needed—explore how it works interactively below.
+      </p>
+      <div class="hero-links">
+        <a class="btn-pill btn-primary" href="interactive_visual_im.html">Open Full-Screen English Visual ↗</a>
+        <a class="btn-pill" href="interactive_visual_im.zh-Hant.html">打開繁體中文互動圖解 ↗</a>
+        <a class="btn-pill" href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read Original Report ↗</a>
+      </div>
+    </section>
+
+    <!-- Interactive Visual Embed -->
+    <div class="section-head">
+      <h2 id="embed-heading">互動流程模擬：點樣觸發風控標籤？</h2>
+      <span id="embed-hint">可切換 4 種探測手法，對比「正常」與「觸發風控」環境</span>
+    </div>
+
+    <section class="embed-card">
+      <iframe
+        id="visual-frame"
+        class="embed-frame"
+        src="interactive_visual_im.zh-Hant.html"
+        title="Interactive visualization of umber-finch host inspection checks"
+        loading="eager">
+      </iframe>
+      <div class="embed-footer">
+        <span id="embed-caption">以上互動圖解覆蓋報告中嘅「TLS 根證書異常」、「已載入 DLL 枚舉」、「本機 7890 Port 掃描」同「深層硬件與安全狀態」4 項實證機制。</span>
+        <a id="embed-direct-link" href="interactive_visual_im.zh-Hant.html" target="_blank" rel="noopener noreferrer">喺新分頁獨立開啟 ↗</a>
+      </div>
+    </section>
+
+    <!-- 4 Dimensions Summary (ZH) -->
+    <div data-lang-block="zh">
+      <div class="section-head" style="margin-bottom: 14px;">
+        <h2>一次過睇清 4 大偵測維度（白話版）</h2>
+        <span>上面互動圖涵蓋第 1–3 類機制，下面補充完整 4 大維度與用戶上下文</span>
+      </div>
+      <div class="cards-grid">
+        <article class="dim-card">
+          <span class="dim-tag">01 · 本機 Port 與代理特徵</span>
+          <h3>純睇門牌號碼就貼標籤</h3>
+          <p>掃描 Windows 本機監聽緊嘅 TCP Port（包含規則 <code>^7890$</code>），同時讀取系統代理、hosts 改寫同網卡 IP 表。</p>
+          <div class="dim-analogy"><strong>點解值得留意：</strong>實測中用第二款軟件佔用 7890 Port，報告照樣直接貼上 <code>clash</code> 標籤——只認 Port 號、唔睇實際程式名，容易誤傷。</div>
+        </article>
+
+        <article class="dim-card">
+          <span class="dim-tag">02 · TLS 與環境反逆向</span>
+          <h3>檢查「封蠟印章」同記憶體名單</h3>
+          <p>計算系統 TLS 根證書異常數、拉取進程已載入嘅完整 DLL 清單，並比對 Frida、MinHook、Detours、Sandboxie、Proxifier、faketime 及 VM／雲主機特徵。</p>
+          <div class="dim-analogy"><strong>點解值得留意：</strong>只要電腦裝過公司代理或 HTTPS 抓包工具嘅自簽根證書就會被紀錄；記憶體中嘅完整 DLL 清單亦會被完整讀取。</div>
+        </article>
+
+        <article class="dim-card">
+          <span class="dim-tag">03 · 深層硬件與安全狀態</span>
+          <h3>幾乎洗唔白嘅「硬件 DNA」</h3>
+          <p>讀取 TPM 背書公鑰與存儲根公鑰、Windows <code>MachineGuid</code>、Secure Boot、Defender 防護狀態、BitLocker、Windows 啟用／KMS 與開發者模式。</p>
+          <div class="dim-analogy"><strong>點解值得留意：</strong>結合主板安全晶片（TPM）公鑰同系統 GUID，就算重裝軟件甚至重裝系統，部機依然好容易被認出係同一部裝置。</div>
+        </article>
+
+        <article class="dim-card">
+          <span class="dim-tag">04 · 操作行為與用戶上下文</span>
+          <h3>冇側錄打字，但足以綁定真實身份</h3>
+          <p>外層統計主視窗 5 秒內嘅鍵鼠事件次數；內層則讀取系統環境變數、Windows 用戶名、用戶目錄路徑、進程命令行與啟動參數。</p>
+          <div class="dim-analogy"><strong>點解值得留意：</strong>報告澄清鍵鼠統計只數次數、唔會記錄打字內容或游標座標；但環境變數同本機用戶名路徑，已經足以將裝置同你嘅真實身份緊密連繫。</div>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top: 16px;">
+        <strong>理性閱讀提醒：報告講咗咩，又冇講咩？</strong>
+        呢套機制本質上屬於反濫用／防黑產風控（針對批量養號、轉售帳號等行為），<strong>並唔代表</strong>佢有側錄你嘅密碼或聊天內容。真正值得普通用家關注嘅，係：未經充分告知之下嘅深度本機掃描、單靠 Port 號誤判（False Positive）風險，以及極難重置嘅硬件指紋。如果你偏好更少本機權限暴露，可以直接透過瀏覽器使用網頁版 Claude。
+      </div>
+    </div>
+
+    <!-- 4 Dimensions Summary (EN) -->
+    <div data-lang-block="en">
+      <div class="section-head" style="margin-bottom: 14px;">
+        <h2>All 4 Detection Categories in Plain English</h2>
+        <span>Interactive diagram above covers categories 1–3; full 4-category breakdown below</span>
+      </div>
+      <div class="cards-grid">
+        <article class="dim-card">
+          <span class="dim-tag">01 · Local Ports &amp; Proxy Signals</span>
+          <h3>Judging a Room Only by Its Door Number</h3>
+          <p>Calls Windows <code>GetExtendedTcpTable</code> to scan listening TCP ports (including rule <code>^7890$</code>), plus system proxy settings, <code>hosts</code> edits, and network adapter IPs.</p>
+          <div class="dim-analogy"><strong>Why it matters:</strong> In testing, another program listening on port 7890 was still tagged as <code>clash</code>—it guesses from the port number alone without checking the actual app name.</div>
+        </article>
+
+        <article class="dim-card">
+          <span class="dim-tag">02 · TLS &amp; Anti-Reverse-Engineering</span>
+          <h3>Inspecting Trust Seals &amp; Loaded Modules</h3>
+          <p>Counts non-standard TLS root certificates, pulls the full list of loaded DLL modules from process memory, and matches signatures for Frida, MinHook, Detours, Sandboxie, Proxifier, faketime, VMs, and cloud hosts.</p>
+          <div class="dim-analogy"><strong>Why it matters:</strong> Installing a self-signed root cert (such as a corporate HTTPS proxy or debugging tool) gets logged, and every DLL loaded inside the process is visible to the scanner.</div>
+        </article>
+
+        <article class="dim-card">
+          <span class="dim-tag">03 · Deep Hardware &amp; Security State</span>
+          <h3>A Persistent "Hardware DNA" Fingerprint</h3>
+          <p>Reads TPM Endorsement &amp; Storage Root public keys, <code>MachineGuid</code>, Secure Boot, Windows Defender real-time/tamper protection, BitLocker, Windows activation/KMS, and Developer Mode.</p>
+          <div class="dim-analogy"><strong>Why it matters:</strong> Combining motherboard TPM cryptographic keys with system GUIDs creates a durable device fingerprint that reinstalling the app cannot easily erase.</div>
+        </article>
+
+        <article class="dim-card">
+          <span class="dim-tag">04 · Input Activity &amp; User Context</span>
+          <h3>No Keylogging—Yet Strong Identity Binding</h3>
+          <p>The outer layer counts mouse/keyboard events in a 5-second window; the inner layer reads environment variables, OS username, home directory path, process command line, and launch flags.</p>
+          <div class="dim-analogy"><strong>Why it matters:</strong> The report explicitly clarifies that input checks only count events (never characters or coordinates). However, environment variables and user home paths can strongly tie a machine to a real person.</div>
+        </article>
+      </div>
+
+      <div class="callout" style="margin-top: 16px;">
+        <strong>Balanced Perspective: What This Is—and Isn't</strong>
+        This module appears to be an anti-fraud / risk-control check aimed at detecting account farms and automated abuse—it is <strong>not</strong> evidence of password keylogging. The real concerns for everyday users are transparency, false-positive heuristics (like tagging any port-7890 app as Clash), and persistent hardware fingerprinting. If you prefer stricter browser sandboxing, using Claude on the web avoids desktop-level host inspection.
+      </div>
+    </div>
+
+    <footer>
+      <div>
+        <span id="footer-text">資料整理自</span>
+        <a href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.md" target="_blank" rel="noopener noreferrer">LiteLoaderCC/claude-risk-control-report</a>
+        ·
+        <a href="interactive_visual_im.zh-Hant.html">中文互動圖解</a>
+        /
+        <a href="interactive_visual_im.html">English Visual</a>
+      </div>
+      <div style="margin-top: 6px; font-size: 12px;">
+        Source Code: <a href="https://github.com/mark1688288/CRCQuickNotes" target="_blank" rel="noopener noreferrer">GitHub (mark1688288/CRCQuickNotes)</a>
+        ·
+        License: <a href="LICENSE.txt">AGPL-3.0 + LiteLoaderCC No-Claude Addendum v1.0</a>
+        ·
+        <a href="NOTICE.txt">Attribution &amp; Modification Notice (2026-12-28)</a>
+        · Provided AS IS without warranty
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const iframe = document.getElementById('visual-frame');
+      const btnZh = document.getElementById('lang-zh');
+      const btnEn = document.getElementById('lang-en');
+      const themeBtn = document.getElementById('theme-toggle');
+
+      const copy = {
+        zh: {
+          badge: '白話互動指南 · 非技術讀者適用',
+          embedHeading: '互動流程模擬：點樣觸發風控標籤？',
+          embedHint: '可切換 4 種探測手法，對比「正常」與「觸發風控」環境',
+          embedCaption: '以上互動圖解覆蓋報告中嘅「TLS 根證書異常」、「已載入 DLL 枚舉」、「本機 7890 Port 掃描」同「深層硬件與安全狀態」4 項實證機制。',
+          embedLinkText: '喺新分頁獨立開啟 ↗',
+          embedSrc: 'interactive_visual_im.zh-Hant.html',
+          footer: '資料整理自',
+          themeLight: '淺色模式',
+          themeDark: '深色模式',
+          htmlLang: 'zh-Hant-HK'
+        },
+        en: {
+          badge: 'Plain-Language Interactive Guide',
+          embedHeading: 'Interactive Pipeline: How Risk Flags Get Triggered',
+          embedHint: 'Switch between 4 checks and compare Normal vs. Flagged environments',
+          embedCaption: 'Covers 4 verified checks from the report: TLS Root Cert Check, Loaded DLL Enumeration, Local Port 7890 Scan, and Deep Hardware & Security State.',
+          embedLinkText: 'Open standalone in new tab ↗',
+          embedSrc: 'interactive_visual_im.html',
+          footer: 'Summarized from',
+          themeLight: 'Light Mode',
+          themeDark: 'Dark Mode',
+          htmlLang: 'en'
+        }
+      };
+
+      let currentLang = 'zh';
+      let currentTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+      function syncThemeToIframe() {
+        try {
+          if (iframe.contentWindow) {
+            iframe.contentWindow.postMessage({ type: 'set-theme', theme: currentTheme }, '*');
+          }
+        } catch (_) {}
+      }
+
+      function applyTheme(theme) {
+        currentTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        const c = copy[currentLang];
+        themeBtn.textContent = currentTheme === 'dark' ? c.themeLight : c.themeDark;
+        syncThemeToIframe();
+      }
+
+      function applyLang(lang, updateIframe) {
+        currentLang = lang === 'en' ? 'en' : 'zh';
+        const c = copy[currentLang];
+        document.documentElement.lang = c.htmlLang;
+
+        btnZh.classList.toggle('is-active', currentLang === 'zh');
+        btnZh.setAttribute('aria-pressed', currentLang === 'zh' ? 'true' : 'false');
+        btnEn.classList.toggle('is-active', currentLang === 'en');
+        btnEn.setAttribute('aria-pressed', currentLang === 'en' ? 'true' : 'false');
+
+        document.querySelectorAll('[data-lang-block]').forEach(el => {
+          el.classList.toggle('is-visible', el.getAttribute('data-lang-block') === currentLang);
+        });
+
+        document.getElementById('ui-badge').textContent = c.badge;
+        document.getElementById('embed-heading').textContent = c.embedHeading;
+        document.getElementById('embed-hint').textContent = c.embedHint;
+        document.getElementById('embed-caption').textContent = c.embedCaption;
+        const directLink = document.getElementById('embed-direct-link');
+        directLink.textContent = c.embedLinkText;
+        directLink.href = c.embedSrc;
+        document.getElementById('footer-text').textContent = c.footer;
+        themeBtn.textContent = currentTheme === 'dark' ? c.themeLight : c.themeDark;
+
+        if (updateIframe) {
+          iframe.src = c.embedSrc;
+        }
+      }
+
+      iframe.addEventListener('load', () => {
+        syncThemeToIframe();
+      });
+
+      window.addEventListener('message', (e) => {
+        if (e.data && e.data.type === 'widget-resize' && typeof e.data.height === 'number') {
+          const nextH = Math.max(520, Math.min(1600, Math.ceil(e.data.height) + 16));
+          iframe.style.height = nextH + 'px';
+        }
+      });
+
+      btnZh.addEventListener('click', () => applyLang('zh', true));
+      btnEn.addEventListener('click', () => applyLang('en', true));
+      themeBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const pLang = params.get('lang');
+        if (pLang === 'en') currentLang = 'en';
+      } catch (_) {}
+
+      applyTheme(currentTheme);
+      applyLang(currentLang, currentLang === 'en');
+    })();
+  </script>
+</body>
+</html>

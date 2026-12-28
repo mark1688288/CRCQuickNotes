@@ -1,0 +1,58 @@
+CRCQuickNotes — Attribution, Modification & License Notice
+==========================================================
+
+1. License
+----------
+This repository ("CRCQuickNotes") is licensed as a whole under the
+GNU Affero General Public License, version 3 (AGPL-3.0), together with the
+LiteLoaderCC No-Claude Addendum (Version 1.0).
+
+You must retain both the LiteLoaderCC No-Claude Addendum (Version 1.0) and the
+full verbatim text of the GNU Affero General Public License v3.0 in any
+permitted redistribution of this repository or any derivative work.
+
+See the LICENSE file (or docs/LICENSE.txt when served via GitHub Pages) for the
+complete, authoritative license text.
+
+2. Upstream Source Attribution
+------------------------------
+This project summarizes findings and presents plain-language interactive visual
+diagrams derived from:
+
+  Upstream Project: LiteLoaderCC/claude-risk-control-report
+  Upstream URL:     https://github.com/LiteLoaderCC/claude-risk-control-report
+  Upstream License: GNU Affero General Public License v3.0 +
+                    LiteLoaderCC No-Claude Addendum (Version 1.0)
+
+All credit for the original technical investigation, reverse-engineering
+findings, and empirical test data belongs to the LiteLoaderCC contributors.
+
+3. Prominent Notice of Modifications (AGPL-3.0 Section 5(a))
+------------------------------------------------------------
+Date of creation and modification: 2026-12-28
+
+Changes and additions created in CRCQuickNotes relative to the upstream report:
+- Added a bilingual (Traditional Chinese / English) plain-language guide for
+  non-technical readers in README.md.
+- Added standalone interactive HTML visual pipeline explainers covering four
+  documented inspection mechanisms (TLS root certificate audit, loaded DLL
+  enumeration, local TCP port 7890 scanning, and deep hardware/security state
+  fingerprinting) in docs/interactive_visual_im.zh-Hant.html and
+  docs/interactive_visual_im.html.
+- Added a bilingual landing page in docs/index.html and static preview
+  screenshots in docs/assets/.
+
+4. Remote Network Interaction & Corresponding Source (AGPL-3.0 Section 13)
+--------------------------------------------------------------------------
+When the static web pages in docs/ are hosted over a network (for example via
+GitHub Pages at https://mark1688288.github.io/CRCQuickNotes/), the complete
+Corresponding Source of this work—including all HTML, CSS, JavaScript, Markdown
+documentation, and license texts—is provided at:
+
+  https://github.com/mark1688288/CRCQuickNotes
+
+5. No Warranty (AGPL-3.0 Sections 15–16)
+----------------------------------------
+THIS WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. See Sections 15 and 16 of the GNU Affero General Public License v3.0
+in the LICENSE file for full details.
